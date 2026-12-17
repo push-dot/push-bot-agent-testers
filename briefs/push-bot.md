@@ -66,6 +66,6 @@ Write both files with the Write tool (writing through the shell is blocked).
 
 - The app is in Korean. Judge Korean wording too: unnatural, mixed-language or cut-off text is a bug.
 - Sign in: choose phone login, type any Korean mobile number (for example 01012345678), then any 6-digit code (for example 123456). This test build accepts any number and code. Do not report the login screen itself as a bug unless it breaks.
-- Main areas: the Chat tab (Bot list and Bot chats), the Code tab, the materials tab (자료함) and the My tab (마이).
-- This is a shared test account. Do not delete the account, sign out, delete materials or memories, buy credits, connect GitHub, or approve anything that sends data to an outside site. If a screen asks to pay or to approve an outside action, back out and note it.
+- Main areas: the Chat tab (Bot list and Bot chats), the Code tab, the storage tab (보관함) and the My tab (마이).
+- This is a shared test account. Do not delete the account, sign out, delete stored files or memories, buy credits, connect GitHub, or approve anything that sends data to an outside site. If a screen asks to pay or to approve an outside action, back out and note it.
 - Bot replies come from a real AI service and can take up to a minute. Waiting is not a bug unless nothing happens for over 90 seconds.
