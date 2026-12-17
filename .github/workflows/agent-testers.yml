@@ -382,7 +382,7 @@ jobs:
 
   ios:
     needs: [plan, build-ios]
-    runs-on: macos-15
+    runs-on: xcode-27
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -400,7 +400,7 @@ jobs:
           openssl enc -d -aes-256-cbc -pbkdf2 -in app-ios.tgz.enc -out app-ios.tgz -pass env:ARTIFACT_PASSPHRASE
           mkdir -p app && tar xzf app-ios.tgz -C app
       - name: Latest Xcode
-        run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)"
+        run: sudo xcode-select -s /Applications/Xcode_27.2.app   # push-bot (Exact) is built with Xcode 27.2
       - name: Tools (AXe, Pillow, Claude Code)
         run: |
           brew install -q cameroncooke/axe/axe
@@ -451,6 +451,15 @@ jobs:
           BUG_REPORT: ${{ inputs.bug_report }}
           GH_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}
         run: bash scripts/bug_report.sh
+
+      - name: push-bot staging relay (127.0.0.1:4801, logs nothing)
+        env:
+          STAGING_HOST: ${{ secrets.STAGING_HOST }}
+          STAGING_GRANT: ${{ secrets.STAGING_GRANT }}
+        run: |
+          nohup python3 scripts/push-bot/relay.py >/dev/null 2>&1 &
+          for i in $(seq 1 20); do nc -z 127.0.0.1 4801 && exit 0; sleep 1; done
+          echo "::error::relay did not start"; exit 1
 
       - name: Agent
         env:
